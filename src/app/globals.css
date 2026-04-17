@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,600;72,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+* {
+  @apply antialiased;
+}
+
+:root {
+  /* Dark theme */
+  --color-bg-primary: #0d0d0f;
+  --color-bg-secondary: #1a1a1d;
+  --color-bg-tertiary: #25252a;
+  --color-border: #3a3a40;
+  --color-border-dashed: #4a4a50;
+
+  /* Accents */
+  --color-accent-primary: #ff6b35;
+  --color-accent-hover: #ff5c1f;
+  --color-accent-light: #ff6b35;
+
+  /* Status colors */
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0a6;
+  --color-text-tertiary: #7a7a80;
+
+  /* Category colors */
+  --color-food: #ef4444;
+  --color-rent: #f59e0b;
+  --color-utilities: #3b82f6;
+  --color-shopping: #ec4899;
+  --color-entertainment: #8b5cf6;
+  --color-transport: #06b6d4;
+  --color-health: #10b981;
+  --color-other: #6b7280;
+}
+
+body {
+  @apply bg-[#0d0d0f] text-white font-sans;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 107, 53, 0.02) 0px,
+      rgba(255, 107, 53, 0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-bold tracking-tight;
+  font-family: 'Fraunces', serif;
+}
+
+h1 {
+  @apply text-4xl;
+}
+
+h2 {
+  @apply text-3xl;
+}
+
+h3 {
+  @apply text-2xl;
+}
+
+h4 {
+  @apply text-xl;
+}
+
+/* Monospace labels */
+.label-mono {
+  @apply text-xs font-mono font-medium uppercase tracking-wider;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--color-text-secondary);
+}
+
+/* Dashed border utility */
+.border-dashed-sm {
+  @apply border-2;
+  border-style: dashed;
+  border-color: var(--color-border-dashed);
+}
+
+.border-dashed-lg {
+  @apply border-4;
+  border-style: dashed;
+  border-color: var(--color-border-dashed);
+}
+
+/* Category badge colors */
+.badge-food { @apply bg-red-950/30 text-red-400; }
+.badge-rent { @apply bg-amber-950/30 text-amber-400; }
+.badge-utilities { @apply bg-blue-950/30 text-blue-400; }
+.badge-shopping { @apply bg-pink-950/30 text-pink-400; }
+.badge-entertainment { @apply bg-purple-950/30 text-purple-400; }
+.badge-transport { @apply bg-cyan-950/30 text-cyan-400; }
+.badge-health { @apply bg-emerald-950/30 text-emerald-400; }
+.badge-other { @apply bg-gray-950/30 text-gray-400; }
+
+/* Input focus states */
+input:focus, textarea:focus, select:focus {
+  @apply outline-none border-[var(--color-accent-primary)];
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-150;
+}
